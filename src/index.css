@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Resizable split panels — widths driven by --split CSS variable set inline */
+@media (min-width: 640px) {
+  .panel-left {
+    width: var(--split, 50%);
+    flex: none;
+  }
+  .panel-right {
+    width: calc(100% - var(--split, 50%));
+    flex: none;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  /* thin scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e5e7eb;
+    border-radius: 3px;
+  }
+  @media (prefers-color-scheme: dark) {
+    ::-webkit-scrollbar-thumb {
+      background: #374151;
+    }
+  }
+}
